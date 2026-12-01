@@ -1,0 +1,7 @@
+# Reel project and raw footage (large, personal)
+reel/
+# Compiled bridge app (build it with bridge/build.sh)
+bridge/build/
+.DS_Store
+__pycache__/
+*.log

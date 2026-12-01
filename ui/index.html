@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HeadLight by DURO Automation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="assets/duro-logo.png" />
+  <meta name="theme-color" content="#050d1e" />
+  <link rel="stylesheet" href="styles.css?v=10" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <img class="logo-img" src="assets/duro-logo.png" alt="DURO Automation" />
+        <span class="divider" aria-hidden="true"></span>
+        <span class="product">HeadLight<small>Control lights with your AirPods</small></span>
+      </div>
+      <div class="pills">
+        <span class="pill" id="pillPods"><i></i><b>AirPods</b><em>…</em></span>
+        <span class="pill" id="pillHA"><i></i><b>Home Assistant</b><em>…</em></span>
+      </div>
+      <div class="actions">
+        <button id="btnArm" class="btn live" title="Space">● LIVE</button>
+        <button id="btnTrain" class="btn" title="T">Train</button>
+        <button id="btnRecenter" class="btn" title="C">Recenter</button>
+        <button id="btnReel" class="btn" title="R">Reel 9:16</button>
+        <button id="btnSettings" class="btn icon" title="Settings" aria-label="Settings">⚙</button>
+      </div>
+    </header>
+
+    <div class="reel-head" id="reelHead">
+      <img class="reel-logo" src="assets/duro-logo.png" alt="DURO Automation" />
+      <div class="reel-kicker">HeadLight · <span id="reelBrand">Smart Home Concept</span></div>
+      <h1 id="reelTitle"></h1>
+    </div>
+
+    <section class="avatar-card" id="avatarCard">
+      <canvas id="avatar" title="Double-click to recenter"></canvas>
+      <div class="avatar-caption">
+        <span class="src" id="srcLabel">SIMULATOR</span>
+        <span id="poseText">Facing forward</span>
+      </div>
+
+      <!-- AirPods Pro case card: live battery + features -->
+      <div class="case-card" id="caseCard">
+        <div class="case-visual" aria-hidden="true">
+          <div class="pcase"><i class="lid"></i><i class="hinge"></i><i class="led" id="caseLed"></i></div>
+        </div>
+        <div class="case-main">
+          <div class="case-head"><h4 id="podName">AirPods Pro</h4><span id="podState">Waiting for AirPods</span></div>
+          <div class="rings">
+            <div class="ring" id="batL"><span><svg viewBox="0 0 24 24"><ellipse cx="10" cy="8" rx="6" ry="5.4" fill="#fff"/><rect x="11.2" y="9" width="3.6" height="12.5" rx="1.8" fill="#fff"/><ellipse cx="7.6" cy="7.4" rx="2" ry="1.5" fill="#2a2d33"/></svg></span><b>—</b><small>Left</small></div>
+            <div class="ring" id="batR"><span><svg viewBox="0 0 24 24" style="transform:scaleX(-1)"><ellipse cx="10" cy="8" rx="6" ry="5.4" fill="#fff"/><rect x="11.2" y="9" width="3.6" height="12.5" rx="1.8" fill="#fff"/><ellipse cx="7.6" cy="7.4" rx="2" ry="1.5" fill="#2a2d33"/></svg></span><b>—</b><small>Right</small></div>
+            <div class="ring" id="batC"><span><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="15" rx="6" fill="#fff"/><path d="M2.7 10.2h18.6" stroke="#b9bcc3" stroke-width=".7"/><circle cx="12" cy="15" r="1" fill="#5bf0a5"/></svg></span><b>—</b><small>Case</small></div>
+          </div>
+          <div class="case-toggles">
+            <button class="ct" data-c="stem"><i></i>Stem press</button>
+            <button class="ct" data-c="volume"><i></i>AirPods volume → brightness</button>
+            <button class="ct" data-c="presence"><i></i>Presence</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stage" id="stage">
+      <canvas id="radar"></canvas>
+      <div class="focus-label" id="focusLabel"><small>LOOKING AT</small><span>Nothing</span></div>
+      <div class="toast" id="toast"><div class="t-big"></div><div class="t-small"></div></div>
+      <div class="paused" id="paused">GESTURES PAUSED · press Space</div>
+      <div class="hint" id="hint"></div>
+
+      <!-- Head Training: learn how this person moves before any control -->
+      <div class="trainer" id="trainer">
+        <div class="tr-card">
+          <div class="tr-head"><span class="tr-kicker">HEAD TRAINING</span><span class="tr-stepno" data-t="step">STEP 1 OF 7</span></div>
+          <div class="tr-steps"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="tr-live">
+            <div class="tr-icon" data-t="icon">◎</div>
+            <h2 data-t="title"></h2>
+            <p data-t="sub"></p>
+            <div class="tr-dots" data-t="dots"></div>
+            <div class="tr-bar"><i data-t="bar"></i></div>
+          </div>
+          <div class="tr-done">
+            <h2>Trained on your head ✓</h2>
+            <p>HeadLight has learned how you move, and every gesture is now tuned to you.</p>
+            <div class="tr-results" data-t="results"></div>
+          </div>
+          <div class="tr-actions">
+            <button class="btn ghost" data-t="skip">Skip, use defaults</button>
+            <button class="btn ghost" data-t="restart">Restart</button>
+            <button class="btn primary" data-t="go">Start controlling →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lights-row" id="lightList"></section>
+
+    <section class="strip" id="strip">
+      <div class="chips">
+        <span class="chip"><i>◎</i><b>Look</b> select</span>
+        <span class="chip"><i>↕</i><b>Nod</b> on / off</span>
+        <span class="chip" id="chipTilt"><i>⤾</i><b>Tilt</b> dim</span>
+        <span class="chip" id="chipLookup" hidden><i>↑</i><b>Look up &amp; back</b> colour dial</span>
+        <span class="chip"><i>↔</i><b>Shake</b> all off</span>
+        <span class="chip"><i>●</i><b>Stem</b> 1× toggle · 2× colour · 3× all off</span>
+        <span class="chip"><i>☀</i><b>AirPods volume</b> Wall Light brightness</span>
+      </div>
+      <div class="last" id="lastAction"></div>
+    </section>
+
+    <footer class="reel-foot" id="reelFoot">
+      <div class="reel-steps"><span>LOOK</span><span>NOD</span><span>TILT</span><span>TOUCH</span></div>
+      <div class="reel-handle"><span id="reelHandle">@yourhandle</span> · AirPods × Home Assistant</div>
+    </footer>
+  </div>
+
+  <!-- Apple-style brightness HUD (volume up/down) -->
+  <div class="hud" id="hud" aria-live="polite">
+    <svg viewBox="0 0 48 48" class="hud-sun"><circle cx="24" cy="24" r="8" fill="currentColor"/><g stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M24 4v6M24 38v6M4 24h6M38 24h6M9.9 9.9l4.2 4.2M33.9 33.9l4.2 4.2M9.9 38.1l4.2-4.2M33.9 14.1l4.2-4.2"/></g></svg>
+    <small>Wall Light brightness</small><b>0%</b>
+    <div class="hud-seg"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+
+  <dialog id="settings">
+    <form method="dialog" id="settingsForm">
+      <h2>Settings</h2>
+
+      <fieldset>
+        <legend>Home Assistant</legend>
+        <label>URL <input name="haUrl" placeholder="http://192.168.1.50:8123" autocomplete="off" /></label>
+        <label>Long-lived access token <input name="haToken" type="password" placeholder="Profile → Security → Long-lived access tokens" autocomplete="off" /></label>
+        <div class="row">
+          <button type="button" class="btn" id="btnConnect">Save &amp; connect</button>
+          <span class="muted" id="haState"></span>
+        </div>
+        <div class="picker" id="entityPicker"><p class="muted">Connect to list your lights, then tick Restroom Light and Wall Light.</p></div>
+        <p class="muted">Leave the URL empty to use the built-in demo lights.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>AirPods</legend>
+        <label>Bridge WebSocket <input name="bridgeUrl" /></label>
+        <div class="row checks">
+          <label><input type="checkbox" name="invYaw" /> Invert yaw</label>
+          <label><input type="checkbox" name="invPitch" /> Invert pitch</label>
+          <label><input type="checkbox" name="invRoll" /> Invert roll</label>
+        </div>
+        <label>Gesture sensitivity <input type="range" name="sensitivity" min="0.6" max="1.6" step="0.05" /></label>
+        <label>Gaze capture angle <input type="range" name="captureDeg" min="12" max="60" step="1" /></label>
+        <label class="inline"><input type="checkbox" name="presence" /> Presence: lights off when AirPods come out, back on when you wear them</label>
+        <label class="inline"><input type="checkbox" name="tilt" /> Tilt &amp; hold dims (left) or brightens (right) the light you're facing</label>
+        <label class="inline"><input type="checkbox" name="lookUp" /> Look up &amp; back down opens the colour dial for the Wall Light</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Interface colour</legend>
+        <div class="themes" id="themePicker"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Branding (Reel mode)</legend>
+        <div class="row two">
+          <label>Reel tagline <input name="brand" /></label>
+          <label>Instagram handle <input name="handle" /></label>
+        </div>
+        <label>Reel headline <textarea name="reelTitle" rows="2"></textarea></label>
+        <label class="inline"><input type="checkbox" name="sound" /> Sound effects</label>
+        <label>Sound volume <input type="range" name="soundVol" min="0.1" max="1" step="0.05" /></label>
+      </fieldset>
+
+      <div class="row end">
+        <button type="button" class="btn ghost" id="btnResetPos">Reset light positions</button>
+        <span class="grow"></span>
+        <button value="cancel" class="btn ghost">Cancel</button>
+        <button value="save" class="btn primary" id="btnSave">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/util.js?v=10"></script>
+  <script src="js/sound.js?v=10"></script>
+  <script src="js/motion.js?v=10"></script>
+  <script src="js/gestures.js?v=10"></script>
+  <script src="js/ha.js?v=10"></script>
+  <script src="js/render.js?v=10"></script>
+  <script src="js/trainer.js?v=10"></script>
+  <script src="js/app.js?v=10"></script>
+</body>
+</html>
