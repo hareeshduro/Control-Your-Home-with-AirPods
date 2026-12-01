@@ -5,9 +5,9 @@
 	<key>CFBundleIdentifier</key>
 	<string>com.duro.headlight.bridge</string>
 	<key>CFBundleName</key>
-	<string>HeadLight Bridge</string>
+	<string>AirPods Home Bridge</string>
 	<key>CFBundleDisplayName</key>
-	<string>HeadLight Bridge</string>
+	<string>AirPods Home Bridge</string>
 	<key>CFBundleExecutable</key>
 	<string>HeadLightBridge</string>
 	<key>CFBundlePackageType</key>
@@ -21,6 +21,6 @@
 	<key>LSUIElement</key>
 	<true/>
 	<key>NSMotionUsageDescription</key>
-	<string>HeadLight reads your AirPods head movements so you can control your lights with nods, tilts and glances.</string>
+	<string>This app reads your AirPods head movements so you can control your lights with nods, tilts and glances.</string>
 </dict>
 </plist>

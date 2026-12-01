@@ -1,4 +1,4 @@
-// HeadLight Bridge
+// AirPods Home Bridge
 // Reads AirPods head-tracking (CMHeadphoneMotionManager) on macOS 14+
 // and streams it as JSON over a local WebSocket (ws://127.0.0.1:8765).
 //
@@ -25,7 +25,7 @@ let kPort: UInt16 = {
 }()
 
 func log(_ s: String) {
-    let line = "[HeadLight] \(s)\n"
+    let line = "[AirPods Home] \(s)\n"
     FileHandle.standardError.write(line.data(using: .utf8)!)
 }
 
@@ -168,7 +168,7 @@ final class HeadTracker: NSObject, CMHeadphoneMotionManagerDelegate {
 
 // MARK: - AirPods stem presses
 // AirPods Pro stem presses arrive on macOS as media commands (play/pause, next, previous).
-// We become the "Now Playing" app by looping silence, so those presses come to HeadLight.
+// We become the "Now Playing" app by looping silence, so those presses come to us.
 // Press-and-hold (noise control) is handled by macOS itself and is not available to apps.
 
 final class StemControls {
@@ -245,7 +245,7 @@ final class StemControls {
     private func claimNowPlaying() {
         let c = MPNowPlayingInfoCenter.default()
         c.nowPlayingInfo = [
-            MPMediaItemPropertyTitle: "HeadLight",
+            MPMediaItemPropertyTitle: "Control Your Home",
             MPMediaItemPropertyArtist: "DURO Automation",
             MPMediaItemPropertyPlaybackDuration: 86400.0,
             MPNowPlayingInfoPropertyElapsedPlaybackTime: Date().timeIntervalSince(started),
@@ -344,7 +344,7 @@ final class VolumeKnob {
         onAirPods = transport(id) == kAudioDeviceTransportTypeBluetooth && outputName.localizedCaseInsensitiveContains("AirPods")
         guard onAirPods else { log("Output is \(outputName): volume knob idle until AirPods are the output"); return }
         guard let v = volume() else { log("Output device has no adjustable volume"); return }
-        // Hold the AirPods at a loud 80-85 % so HeadLight's sounds are clearly heard,
+        // Hold the AirPods at a loud 80-85 % so the app's sounds are clearly heard,
         // while leaving headroom so volume-up swipes still register.
         anchor = min(max(v, 0.8), 0.85)
         if abs(anchor - v) > 0.001 { setVolume(anchor) }
@@ -468,8 +468,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         knobItem.action = #selector(toggleKnob)
         menu.addItem(knobItem)
         menu.addItem(.separator())
-        menu.addItem(NSMenuItem(title: "Open HeadLight UI", action: #selector(openUI), keyEquivalent: "o"))
-        menu.addItem(NSMenuItem(title: "Quit HeadLight Bridge", action: #selector(quit), keyEquivalent: "q"))
+        menu.addItem(NSMenuItem(title: "Open Control Screen", action: #selector(openUI), keyEquivalent: "o"))
+        menu.addItem(NSMenuItem(title: "Quit AirPods Home Bridge", action: #selector(quit), keyEquivalent: "q"))
         for item in menu.items { item.target = self }
         statusItem.menu = menu
         refreshTitle()

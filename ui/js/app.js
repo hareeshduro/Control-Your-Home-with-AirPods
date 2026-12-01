@@ -1,4 +1,4 @@
-// HeadLight: AirPods pose + stem presses -> gestures -> Home Assistant, drawn as a living avatar + radar.
+// Control Your Home with AirPods: AirPods pose + stem presses -> gestures -> Home Assistant, drawn as a living avatar + radar.
 (() => {
   const U = HL.util;
   const S = HL.settings.load();
@@ -200,7 +200,7 @@
   }
   if ('mediaSession' in navigator) {
     const ms = navigator.mediaSession;
-    ms.metadata = new MediaMetadata({ title: 'HeadLight', artist: 'DURO Automation', artwork: [{ src: 'assets/duro-logo.png', sizes: '512x512', type: 'image/png' }] });
+    ms.metadata = new MediaMetadata({ title: 'Control Your Home', artist: 'DURO Automation', artwork: [{ src: 'assets/duro-logo.png', sizes: '512x512', type: 'image/png' }] });
     let lastSingle = 0;
     const single = () => { const t = performance.now(); keepStemAudio(); if (t - lastSingle < 350) return; lastSingle = t; pressFrom('single', 'page'); };
     const on = (action, fn) => { try { ms.setActionHandler(action, fn); } catch {} };
@@ -585,7 +585,7 @@
     const box = $('entityPicker'), c = hub.candidates();
     if (!c.length) return;
     const picked = new Set(S.entities);
-    box.innerHTML = '<p class="muted">Tick the lights HeadLight should control. Restroom Light and Wall Light are ticked by default.</p>' +
+    box.innerHTML = '<p class="muted">Tick the lights you want to control. Restroom Light and Wall Light are ticked by default.</p>' +
       c.map((e) => `<label><input type="checkbox" value="${U.esc(e.id)}" ${picked.has(e.id) ? 'checked' : ''}/>${U.esc(e.name)}<small>${U.esc(e.state)}</small></label>`).join('');
   }
   function readForm() {

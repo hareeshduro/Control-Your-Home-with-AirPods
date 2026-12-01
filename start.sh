@@ -11,7 +11,7 @@ echo "AirPods bridge running (look for 🎧 in the menu bar)"
 
 URL="http://127.0.0.1:8080"
 # Already running from an earlier start? Just open it.
-if curl -s --max-time 2 "$URL/" | grep -q "HeadLight"; then
+if curl -s --max-time 2 "$URL/" | grep -q "Control Your Home"; then
   echo "UI already running → $URL"
   open "$URL"
   exit 0

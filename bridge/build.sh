@@ -1,5 +1,5 @@
 #!/bin/zsh
-# Builds HeadLightBridge.app with the Command Line Tools (no Xcode project needed).
+# Builds the AirPods bridge app with the Command Line Tools (no Xcode project needed).
 set -e
 cd "$(dirname "$0")"
 APP="build/HeadLightBridge.app"
